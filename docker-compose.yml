@@ -1,0 +1,6 @@
+services:
+  heartstone-search-webapp:
+    container_name: heartstone-search-webapp
+    build: .
+    ports:
+      - "8080:80"

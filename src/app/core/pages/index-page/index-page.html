@@ -1,0 +1,93 @@
+<form (ngSubmit)="onSubmit()">
+  <label for="bgCardType">Type de carte</label>
+  <select [formControl]="form.controls.bgCardType" id="bgCardType">
+    <option [value]="null">Tout</option>
+    <option value="hero">Héros</option>
+    <option value="minion">Serviteurs</option>
+    <option value="quest">Quêtes</option>
+    <option value="reward">Récompenses</option>
+    <option value="anomaly">Anomalies</option>
+    <option value="spell">Sorts</option>
+    <option value="trinket">Bibelot</option>
+  </select>
+
+  <br>
+
+  <label for="minionType">Type de serviteur</label>
+  <select [formControl]="form.controls.minionType" id="minionType">
+    <option [value]="null">Tous</option>
+    <option value="beast">Bêtes</option>
+    <option value="demon">Démons</option>
+    <option value="dragon">Dragons</option>
+    <option value="elemental">Elémentaires</option>
+    <option value="quilboar">Huran</option>
+    <option value="mech">Méca</option>
+    <option value="undead">Mort-vivant</option>
+    <option value="murloc">Murloc</option>
+    <option value="naga">Naga</option>
+    <option value="pirate">Pirate</option>
+    <option value="all">Tout</option>
+  </select>
+
+  <br>
+
+  <label for="bgGameMode">Mode de jeu</label>
+  <select [formControl]="form.controls.bgGameMode" id="bgGameMode">
+    <option [value]="null">Tous les modes</option>
+    <option value="solos">Solo</option>
+    <option value="duos">Duo</option>
+  </select>
+
+  <br>
+
+  <label for="sortColumn">Tri par</label>
+  <select [formControl]="form.controls.sortColumn" id="sortColumn">
+    <option [value]="null">---</option>
+    <option value="tier">Tier</option>
+    <option value="name">Nom</option>
+    <option value="attack">Attaque</option>
+    <option value="health">PV</option>
+  </select>
+
+  <br>
+
+  <label for="sortDirection">Ordre de tri</label>
+  <select [formControl]="form.controls.sortDirection" id="sortDirection">
+    <option value="asc">Croissant</option>
+    <option value="desc">Décroissant</option>
+  </select>
+
+  <br>
+
+  <label for="textFilter">Recherche textuelle</label>
+  <input [formControl]="form.controls.textFilter" type="text" id="textFilter">
+
+  <br>
+
+  <fieldset [formGroup]="form.controls.tiers">
+    <label for="tier_1">Tier 1</label>
+    <input type="checkbox" [formControl]="form.controls.tiers.controls.tier1" [value]="1" id="tier_1">
+
+    <label for="tier_2">Tier 2</label>
+    <input type="checkbox" [formControl]="form.controls.tiers.controls.tier2" [value]="2" id="tier_2">
+
+    <label for="tier_3">Tier 3</label>
+    <input type="checkbox" [formControl]="form.controls.tiers.controls.tier3" [value]="3" id="tier_3">
+
+    <label for="tier_4">Tier 4</label>
+    <input type="checkbox" [formControl]="form.controls.tiers.controls.tier4" [value]="4" id="tier_4">
+
+    <label for="tier_5">Tier 5</label>
+    <input type="checkbox" [formControl]="form.controls.tiers.controls.tier5" [value]="5" id="tier_5">
+
+    <label for="tier_6">Tier 6</label>
+    <input type="checkbox" [formControl]="form.controls.tiers.controls.tier6" [value]="6" id="tier_6">
+
+    <label for="tier_7">Tier 7</label>
+    <input type="checkbox" [formControl]="form.controls.tiers.controls.tier7" [value]="7" id="tier_7">
+  </fieldset>
+
+  <br>
+
+  <button type="submit">Submit</button>
+</form>
