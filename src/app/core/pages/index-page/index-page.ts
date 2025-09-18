@@ -1,5 +1,6 @@
 import {Component} from '@angular/core';
-import {FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
+import {FormArray, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
+import {HeartstoneBattlegroundsUrlBuilder} from '../../../shared/utils/url/heartstone-battlegrounds-url-builder';
 
 @Component({
   selector: 'app-index-page',
@@ -15,51 +16,46 @@ export class IndexPage {
     minionType: new FormControl<string | null>(null, {validators: [Validators.required]}),
     bgGameMode: new FormControl<string | null>('solos', {validators: [Validators.required]}),
     textFilter: new FormControl<string>('', {nonNullable: true}),
-    tiers: new FormGroup({
-      tier1: new FormControl<boolean>(false, {nonNullable: true}),
-      tier2: new FormControl<boolean>(false, {nonNullable: true}),
-      tier3: new FormControl<boolean>(false, {nonNullable: true}),
-      tier4: new FormControl<boolean>(false, {nonNullable: true}),
-      tier5: new FormControl<boolean>(false, {nonNullable: true}),
-      tier6: new FormControl<boolean>(false, {nonNullable: true}),
-      tier7: new FormControl<boolean>(false, {nonNullable: true}),
-    }),
-    sortColumn: new FormControl<string | null>(null, {nonNullable: true}),
+    tiers: new FormArray([
+      new FormControl<boolean>(false, {nonNullable: true}),
+      new FormControl<boolean>(false, {nonNullable: true}),
+      new FormControl<boolean>(false, {nonNullable: true}),
+      new FormControl<boolean>(false, {nonNullable: true}),
+      new FormControl<boolean>(false, {nonNullable: true}),
+      new FormControl<boolean>(false, {nonNullable: true}),
+      new FormControl<boolean>(false, {nonNullable: true}),
+    ]),
+    sortColumn: new FormControl<string>('tier', {nonNullable: true}),
     sortDirection: new FormControl<string>('asc', {nonNullable: true})
   });
 
   onSubmit() {
-    const urlSearchParams = new URLSearchParams();
+    const urlBuilder = new HeartstoneBattlegroundsUrlBuilder()
+      .bgCardType(this.form.controls.bgCardType.value)
+      .bgGameMode(this.form.controls.bgGameMode.value)
+      .textFilter(this.form.controls.textFilter.value)
+      .sort(this.form.controls.sortColumn.value, this.form.controls.sortDirection.value);
 
-    if (this.form.controls.bgCardType.value) {
-      urlSearchParams.append('bgCardType', this.form.controls.bgCardType.value);
+    if (this.form.controls.bgCardType.value === 'minion') {
+      urlBuilder.minionType(this.form.controls.minionType.value)
     }
 
-    if (this.form.controls.minionType.value) {
-      urlSearchParams.append('minionType', this.form.controls.minionType.value);
+    const bgCardType = this.form.controls.bgCardType.value;
+
+    if ([null, 'minion', 'spell'].includes(bgCardType))  {
+      urlBuilder.tier(this.#buildTierArray())
     }
 
-    if (this.form.controls.bgGameMode.value) {
-      urlSearchParams.append('bgGameMode', this.form.controls.bgGameMode.value);
-    }
+    window.open(urlBuilder.build());
+  }
 
-    if (this.form.controls.textFilter.value) {
-      urlSearchParams.append('textFilter', this.form.controls.textFilter.value);
-    }
-
-    const sortColumn = this.form.controls.sortColumn.value;
-    const sortDirection = this.form.controls.sortDirection.value;
-
-    // Only add sort if it's not the default
-    if (sortColumn !== 'tier' && sortDirection !== 'asc') {
-      urlSearchParams.append('sort', `${sortColumn}:${sortDirection}`);
-    }
-
+  #buildTierArray(): Array<number> {
     const tiers = new Array<number>();
 
     let i = 1;
-    for (let controlsKey in this.form.controls.tiers.controls) {
-      const isChecked = this.form.controls.tiers.get(controlsKey)!.value as boolean;
+
+    for (let tierFormControl of this.form.controls.tiers.controls) {
+      const isChecked = tierFormControl.value;
 
       if (isChecked) {
         tiers.push(i);
@@ -68,10 +64,6 @@ export class IndexPage {
       i++;
     }
 
-    if (tiers.length) {
-      urlSearchParams.append('tier', tiers.join(','));
-    }
-
-    window.open(`https://hearthstone.blizzard.com/fr-fr/battlegrounds?${urlSearchParams.toString()}`);
+    return tiers;
   }
 }
